@@ -495,25 +495,24 @@ export default function App() {
             )}
 
             {activePage === 'web' && (
-              <div className="flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-500 h-full">
-                <div className="border-b-[4px] border-zine-ink p-4 md:p-6 lg:p-10 bg-zine-ink text-zine-bg relative overflow-hidden">
+              <div className="flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-500 h-full bg-zine-ink text-white">
+                <div className="p-4 md:p-6 lg:p-10 bg-zine-ink text-white relative overflow-hidden">
                   <h2 className="font-goodgirl text-6xl md:text-8xl z-10 relative text-white">{t.navWeb}</h2>
-                  
                 </div>
                 
-                <div className="flex flex-col flex-grow bg-zine-bg text-zine-ink">
-                  <div className="p-4 md:p-6 lg:p-10 border-b-[4px] border-zine-ink">
+                <div className="flex flex-col flex-grow bg-zine-ink text-white">
+                  <div className="p-4 md:p-6 lg:p-10">
                     <div className="max-w-3xl">
-                      <h3 className="font-goodgirl text-4xl md:text-5xl uppercase mb-4">{t.webLifeTitle}</h3>
-                      <p className="font-serif text-2xl md:text-3xl leading-snug mb-8 text-zine-ink/90">
+                      <h3 className="font-goodgirl text-4xl md:text-5xl uppercase mb-4 text-white">{t.webLifeTitle}</h3>
+                      <p className="font-serif text-2xl md:text-3xl leading-snug mb-8 text-white">
                         {t.webLifeDesc1}
                       </p>
-                      <p className="font-serif text-xl md:text-2xl leading-snug mb-8">
+                      <p className="font-serif text-xl md:text-2xl leading-snug mb-8 text-white">
                         {t.webLifeDesc2}
                       </p>
                       
-                      <a href="https://keikophillips.github.io/lifeinthekitchen/index" target="_blank" rel="noreferrer" className="inline-block bg-zine-vermilion text-zine-bg font-mono font-bold px-6 py-4 uppercase tracking-widest transition-transform hover:-translate-y-1 border-[3px] border-transparent hover:border-zine-ink">
-                        {t.webViewLive}
+                      <a href="https://keikophillips.github.io/lifeinthekitchen/index" target="_blank" rel="noreferrer" className="inline-block bg-white text-black font-serif font-bold px-6 py-4 uppercase tracking-widest transition-transform hover:-translate-y-1">
+                        {(t.webViewLive || 'View Website').replace(/\s*↗/g, '').replace(/\bLive[\s-]*/gi, '')}
                       </a>
                     </div>
                   </div>
@@ -527,6 +526,19 @@ export default function App() {
                       decoding="async"
                       className="w-full object-cover object-top border-none" 
                     />
+                  </div>
+
+                  <div className="p-4 md:p-6 lg:p-10">
+                    <div className="max-w-3xl">
+                      <h3 className="font-goodgirl text-4xl md:text-5xl uppercase mb-4 text-white">{t.webOvenTitle}</h3>
+                      <p className="font-serif text-xl md:text-2xl leading-snug mb-8 text-white">
+                        {t.webOvenDesc}
+                      </p>
+
+                      <a href={t.webOvenLink || 'https://ovenryori.wordpress.com/'} target="_blank" rel="noreferrer" className="inline-block bg-white text-black font-serif font-bold px-6 py-4 uppercase tracking-widest transition-transform hover:-translate-y-1">
+                        {(t.webViewLive || 'View Website').replace(/\s*↗/g, '').replace(/\bLive[\s-]*/gi, '')}
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>

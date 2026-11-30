@@ -68,7 +68,10 @@ const DEFAULT_TRANSLATIONS = {
     "webLifeTitle": "Life in the Kitchen",
     "webLifeDesc1": "\"A few years ago I wanted to make an archive of my grandmother’s recipes. Sadly she recently passed away in May 2026 and I have been working on adding more recipes to honour her loss.\"",
     "webLifeDesc2": "She had a rich life of food and memories and I wanted to showcase it in a minimalist, self-coded HTML website.",
-    "webViewLive": "View Live Website ↗",
+    "webViewLive": "View Website",
+    "webOvenTitle": "Oven Ryori Cooking School",
+    "webOvenDesc": "My mum’s website for her cooking school. I helped manage and maintain the WordPress site, keeping menus, class details, and recipes updated.",
+    "webOvenLink": "https://ovenryori.wordpress.com/",
     "webImagePlaceholderText": "HTML RECIPE ARCHIVE",
     "webImagePlaceholderDimensions": "DESKTOP VIEW",
     "filmStalinTitle": "Culture and Power under Stalin",
@@ -189,7 +192,10 @@ const DEFAULT_TRANSLATIONS = {
     "webLifeTitle": "Life in the Kitchen（台所の記憶）",
     "webLifeDesc1": "「数年前、祖母のレシピのアーカイブを作りたいと思いました。悲しいことに祖母は2026年5月に他界し、祖母を偲んでさらにレシピを追加する作業を進めています。」",
     "webLifeDesc2": "祖母は食と思い出に満ちた豊かな人生を送っていました。それをミニマルで自作したHTMLウェブサイトで表現したいと考えました。",
-    "webViewLive": "実際のウェブサイトを見る ↗",
+    "webViewLive": "実際のウェブサイトを見る",
+    "webOvenTitle": "オーブン料理教室（Oven Ryori）",
+    "webOvenDesc": "母の料理教室のウェブサイトです。WordPressサイトの管理・運用を手伝い、メニューやレッスン情報、レシピの更新を行いました。",
+    "webOvenLink": "https://ovenryori.wordpress.com/",
     "webImagePlaceholderText": "HTMLレシピアーカイブ",
     "webImagePlaceholderDimensions": "デスクトップ表示",
     "filmStalinTitle": "スターリン体制下における文化と権力",
@@ -310,7 +316,10 @@ const DEFAULT_TRANSLATIONS = {
     "webLifeTitle": "Life in the Kitchen",
     "webLifeDesc1": "\"Vor ein paar Jahren wollte ich ein Archiv der Rezepte meiner Großmutter erstellen. Leider ist sie im Mai 2026 verstorben, und ich habe daran gearbeitet, weitere Rezepte hinzuzufügen, um ihr Andenken zu ehren.\"",
     "webLifeDesc2": "Sie hatte ein reiches Leben voller kulinarischer Köstlichkeiten und Erinnerungen, die ich auf einer minimalistischen, selbst programmierten HTML-Website präsentieren wollte.",
-    "webViewLive": "Live-Website ansehen ↗",
+    "webViewLive": "Website ansehen",
+    "webOvenTitle": "Oven Ryori Kochschule",
+    "webOvenDesc": "Die Website der Kochschule meiner Mutter. Ich habe bei der Verwaltung und Pflege der WordPress-Seite geholfen und Menüs, Kursinfos sowie Rezepte aktuell gehalten.",
+    "webOvenLink": "https://ovenryori.wordpress.com/",
     "webImagePlaceholderText": "HTML-REZEPTARCHIV",
     "webImagePlaceholderDimensions": "DESKTOP-ANSICHT",
     "filmStalinTitle": "Kultur und Macht unter Stalin",
@@ -431,7 +440,10 @@ const DEFAULT_TRANSLATIONS = {
     "webLifeTitle": "Life in the Kitchen («Жизнь на кухне»)",
     "webLifeDesc1": "«Несколько лет назад я захотела создать архив кулинарных рецептов моей бабушки. К сожалению, в мае 2026 года её не стало, и я продолжаю добавлять рецепты в память о ней». ",
     "webLifeDesc2": "Её жизнь была наполнена вкусами и яркими воспоминаниями, и мне хотелось передать это в минималистичном сайте, написанном вручную на HTML.",
-    "webViewLive": "Открыть сайт ↗",
+    "webViewLive": "Открыть сайт",
+    "webOvenTitle": "Кулинарная школа Oven Ryori",
+    "webOvenDesc": "Сайт кулинарной школы моей мамы. Я помогала вести и поддерживать страницу на WordPress: обновляла меню, расписание занятий и рецепты.",
+    "webOvenLink": "https://ovenryori.wordpress.com/",
     "webImagePlaceholderText": "HTML-АРХИВ РЕЦЕПТОВ",
     "webImagePlaceholderDimensions": "ВЕРСИЯ ДЛЯ ПК",
     "filmStalinTitle": "Культура и власть при Сталине",
@@ -570,7 +582,8 @@ export function useTranslations() {
                 const isPreSwapTakeMe = key === 'filmTakeMeDesc' && PRE_SWAP_TAKE_ME.has(stored[key]);
                 const isPreSwapForgo = key === 'filmForgoDesc' && PRE_SWAP_FORGO.has(stored[key]);
                 const isPreTechSkills = key === 'cvSkillsTechnicalDesc' && (PRE_TECH_SKILLS.has(stored[key]) || stored[key].includes('React') || stored[key].includes('Tailwind') || stored[key].includes('Firebase'));
-                const isOutdatedDefault = OUTDATED_BIO_VALUES.has(stored[key]) || isPreSwapTakeMe || isPreSwapForgo || isPreTechSkills;
+                const isPreWebArrow = key === 'webViewLive' && (stored[key].includes('↗') || /\blive\b/i.test(stored[key]));
+                const isOutdatedDefault = OUTDATED_BIO_VALUES.has(stored[key]) || isPreSwapTakeMe || isPreSwapForgo || isPreTechSkills || isPreWebArrow;
                 
                 if (!isEnglishPlaceholder && !isOutdatedDefault) {
                   langMerged[key] = stored[key];
